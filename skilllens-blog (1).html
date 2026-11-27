@@ -1,0 +1,148 @@
+<!-- TITLE (paste into the Blogger title box):
+Stop Guessing If Your Answer Is Good. Let SkillLens Tell You What to Fix.
+-->
+<!-- Blogger: Compose post > switch to "HTML view" (pencil icon) > paste everything below this line -->
+
+<p><b>You wrote an answer. You read it again. It sounds fine. But is it?</b></p>
+
+<p>Most of us prepare for interviews the same way. We scroll through a list of questions, think of an answer in our heads, and move on. Nobody tells us if the answer was relevant, deep or complete. An interviewer will, and by then it is too late.</p>
+
+<p><b>SkillLens is a browser-based mock interview tool that scores your written answers across six signals and tells you exactly what to study next.</b></p>
+
+<h3>The Problem Nobody Talks About</h3>
+
+<p>Practice only works when it comes with feedback. Right now, candidates usually get one of three things:</p>
+
+<ul>
+<li><b>Self-practice from question lists:</b> no score and no feedback.</li>
+<li><b>Peer or mentor mock interviews:</b> helpful, but they need another person, and the feedback is subjective and hard to repeat.</li>
+<li><b>Opaque automated scorers:</b> you get a number with no reasons behind it.</li>
+</ul>
+
+<p>The gap is clear. Candidates do not just need a score. They need to know <i>why</i> they got it and what to fix.</p>
+
+<h3>Meet SkillLens</h3>
+
+<p>SkillLens is our capstone project at SR University. You choose a target role, answer three technical questions in writing, and get an instant evaluation.</p>
+
+<p>There is no login and no setup. Pick a pathway (Frontend Engineer, Backend Engineer or Data Analyst), write like you are in the real interview, and read your results.</p>
+
+<h3>See It in Action</h3>
+
+<p>Here is what a session looks like:</p>
+
+<ul>
+<li>&#127919; <b>Choose a role:</b> a live preview tells you what the pathway covers.</li>
+<li>&#9997;&#65039; <b>Answer a question:</b> one at a time, with a progress bar and a 2000-character answer box.</li>
+<li>&#128202; <b>Get your score:</b> an overall score out of 100 plus a six-signal breakdown.</li>
+<li>&#9989; <b>See strengths and gaps:</b> what worked, and what to add next time.</li>
+<li>&#128218; <b>Get study topics:</b> specific recommendations, not generic advice.</li>
+</ul>
+
+<p>We tested the engine on a backend question about database indexing, using four sample answers. A strong answer scored 78, an average one 54 and a weak one 33. The ranking came out exactly the way a human would rank them.</p>
+
+<h3>How SkillLens Works</h3>
+
+<p>Select role &#8594; Fetch questions from the API &#8594; Write your answer &#8594; Validate length &#8594; Score six signals &#8594; Repeat for three questions &#8594; Show strengths, gaps and study topics &#8594; Save the session to history.</p>
+
+<h3>The Six Signals Behind Every Score</h3>
+
+<p>Every answer is scored on six signals. The overall score is simply their average, so nothing is hidden.</p>
+
+<p>&#127919; <b>Relevance:</b> does your answer use the role-specific keywords the question calls for?</p>
+<p>&#129504; <b>Technical depth:</b> do you bring in the key concepts, such as indexing, idempotency or window functions?</p>
+<p>&#128221; <b>Completeness:</b> is there enough detail for the answer to stand on its own?</p>
+<p>&#128172; <b>Clarity:</b> are the sentences readable and well paced?</p>
+<p>&#129521; <b>Structure:</b> do you sequence your thoughts with words like first, then and finally?</p>
+<p>&#128161; <b>Evidence:</b> do you back the answer up with an example or reasoning?</p>
+
+<!-- IMAGE 1: add your Results Dashboard screenshot here (Insert image > upload).
+     Place it right after the signals section, like the reference blog.
+     <a href="YOUR_IMAGE_URL"><img src="YOUR_IMAGE_URL" width="640" alt="SkillLens results dashboard"></a>
+-->
+
+<h3>The Smart Technology Behind It</h3>
+
+<p>SkillLens is deliberately lightweight. There is no build step, and the whole app starts with one command: <code>python server.py</code>.</p>
+
+<p>&#128013; <b>Flask API:</b> serves role-specific questions from <code>/api/questions</code> and shuffles them every session.</p>
+<p>&#128451;&#65039; <b>SQLite database:</b> a questions table that creates and seeds itself on first run, queried with parameterised statements.</p>
+<p>&#9881;&#65039; <b>Rule-based evaluation engine:</b> JavaScript in the browser that checks keywords, concepts, length and structure.</p>
+<p>&#128190; <b>Browser storage:</b> your last 10 sessions are kept in localStorage, with no account needed.</p>
+
+<h3>Built-In Safeguards, Because Practice Should Never Break</h3>
+
+<ul>
+<li><b>Minimum length:</b> answers under 15 characters are not scored. The box asks you for more detail instead.</li>
+<li><b>Maximum length:</b> the answer box stops at 2000 characters.</li>
+<li><b>SQL injection protection:</b> every database query uses parameterised placeholders.</li>
+<li><b>Offline fallback:</b> if the API is unreachable, a built-in question set keeps your session going.</li>
+</ul>
+
+<h3>It Remembers Every Session</h3>
+
+<p>Improvement only shows up when you can see it. After each interview, SkillLens saves your role, score, strongest signal and date.</p>
+
+<ul>
+<li>The last 10 sessions are kept in a history table.</li>
+<li>Questions are shuffled, so repeat practice does not feel repeated.</li>
+<li>The layout works on desktop and mobile.</li>
+</ul>
+
+<h3>Why SkillLens Is Different</h3>
+
+<p><b>Typical practice methods:</b></p>
+<ul>
+<li>Give you a question and nothing else</li>
+<li>Need another person to review your answer</li>
+<li>Show a score without the reasons</li>
+<li>Leave you guessing what to study</li>
+</ul>
+
+<p><b>SkillLens:</b></p>
+<ul>
+<li>Scores your answer instantly</li>
+<li>Needs no reviewer, so you can practise any time</li>
+<li>Explains every score with six visible signals</li>
+<li>Ends with strengths, gaps and study topics</li>
+</ul>
+
+<h3>Who Is It For?</h3>
+
+<ul>
+<li>Students preparing for campus placements</li>
+<li>Training programmes, bootcamps and self-learners who want daily written practice</li>
+<li>Mentors and faculty who want a first-pass scorer for answers</li>
+</ul>
+
+<h3>What We Learnt While Building SkillLens</h3>
+
+<p>Building SkillLens taught us a lot about evaluating text, and about being honest with our own results.</p>
+
+<p><b>1. Explainable beats impressive.</b> A score you can trace to a rule is more useful than one you have to trust.</p>
+<p><b>2. Feedback needs direction.</b> A number alone does not help. Gaps and study topics do.</p>
+<p><b>3. Keywords are a start, not the finish.</b> Matching words is fast, but it does not understand meaning.</p>
+<p><b>4. Testing shows the edges.</b> An off-topic answer scored 35, close to a vague answer at 33. That result told us exactly where to improve.</p>
+<p><b>5. Small details matter.</b> Some of our checks were case-sensitive, so "First" and "first" were treated differently.</p>
+<p><b>6. A small question bank limits practice.</b> We have nine questions, three per role. More questions mean more useful practice.</p>
+<p><b>7. Simple stacks ship.</b> Flask, SQLite and plain JavaScript let us spend our time on the idea instead of the tooling.</p>
+<p><b>8. Always plan a fallback.</b> The offline question set means a failed request never ends a session.</p>
+<p><b>9. Text has limits.</b> Writing cannot capture voice, delivery or body language, so SkillLens is a practice aid and not a hiring authority.</p>
+
+<h3>What Comes Next</h3>
+
+<p>SkillLens is a prototype, and we are upfront about that. Next on our list are sentence-embedding similarity so answers are judged on meaning, accounts and profiles, an admin panel for questions, a PostgreSQL or MySQL backend, and exportable progress reports checked against human-reviewed answers.</p>
+
+<h3>Our Motto</h3>
+
+<blockquote><b>Practice with purpose. Make every answer count.</b></blockquote>
+
+<h3>Try SkillLens Today</h3>
+
+<p>Stop wondering if your answer was good enough. Write it, score it, and fix what matters.</p>
+
+<p>&#128172; Share your feedback in the comments below. We would love to hear what you would like to see next.</p>
+
+<p><i>Team SkillLens: Sankeerthana, Ganesh, Sai Kumar, Sai Akash and Sampath Kumar. CSE, SR University.</i></p>
+
+<!-- Optional last line: add your GitHub repo link here -->
